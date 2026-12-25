@@ -1,0 +1,61 @@
+# Competitor and Review Teardown
+
+**Question:** How do people build the case for a new product or market today, and what do they complain about?
+
+**Method:** Desk research, December 2026. I compared the common ways investment cases get built (spreadsheets and dedicated planning tools) and read public review summaries on G2 and Capterra, plus published research on spreadsheet errors. No interviews. Review counts below are as shown on the review sites when I checked; they change over time.
+
+---
+
+## 1. The options today
+
+| Option | Built for | Strengths | Weak spots for a one-off new-market case |
+|---|---|---|---|
+| **Excel / Google Sheets** | Everyone | Free, flexible, everyone has it | Assumptions buried in cells; error-prone; only the author can read it |
+| **Causal** | Startups and small finance teams | Scenario ("what-if") modeling, sharing with stakeholders | Paid (entry price listed at $250/month on G2); built around ongoing budgeting and forecasting |
+| **Pigment** | Mid-size finance and revenue teams | Very flexible, strong collaboration | Average implementation time shown on G2: about 4 months; few templates, much is built from scratch |
+| **Anaplan** | Large enterprises | Powerful, connected planning across a company | Average implementation time shown on G2: about 6 months; reviewers describe it as hard to learn and needing expert setup |
+
+**Pattern:** The dedicated tools are built for finance teams running *recurring* planning (budgets, forecasts, headcount). None of them is designed around the job a PM or strategy lead has when pitching *one* new-market bet: making a case that a leadership team can read, question, and decide on in one meeting.
+
+## 2. What reviewers complain about
+
+Grouped from G2 and Capterra review summaries across these tools and close competitors.
+
+| Theme | Where it appears | Example (with link) |
+|---|---|---|
+| **Steep learning curve / complexity** | Anaplan, Causal, Pigment, plus competitors Jirav, Datarails, Workday Adaptive, CCH Tagetik | Anaplan reviewer: "requires a very knowledgeable anaplan partner to set up the model… without that you will be one frustrated user" ([Capterra](https://www.capterra.com/p/129412/Anaplan/reviews/?page=2)) |
+| **Long setup before any value** | Pigment (~4 months), Anaplan (~6 months) average time to implement on G2 | [Pigment on G2](https://g2.com/products/pigment-2021-08-10/reviews), [Anaplan on G2](https://www.g2.com/products/anaplan) |
+| **Building from scratch** | Pigment | "A lot of things have to be built from scratch. There are not that many templates to follow." ([G2](https://g2.com/products/pigment-2024-01-19/reviews?page=7)) |
+| **Needs an expert to use well** | Anaplan | "In order to get a successful output from Anaplan you need to be an expert in the field" ([Software Advice](https://www.softwareadvice.com/crm/anaplan-profile/reviews)) |
+| **Weak reporting / visualization** | Anaplan | G2 summary lists "limited reporting capabilities" as a recurring con ([G2](https://g2.com/products/anaplan/reviews?page=5)) |
+
+**What reviewers like** (worth keeping in mind): what-if and scenario modeling, sharing with stakeholders, and collaboration come up repeatedly as strengths, especially for Causal.
+
+## 3. The spreadsheet problem
+
+Most first business cases still start in a spreadsheet, and research on spreadsheet quality is consistent:
+
+- Audits summarized by Raymond Panko (University of Hawai'i) found errors in nearly all (94%) of real-world spreadsheets audited. ([arXiv](https://arxiv.org/pdf/0804.0797))
+- A KPMG review of spreadsheet-based financial models found that 95% contained major errors that could affect decisions. ([arXiv](https://arxiv.org/pdf/0806.0189))
+- A 2024 study reported that 94% of spreadsheets used in business decision-making contain errors. ([Phys.org](https://phys.org/news/2024-08-business-spreadsheets-critical-errors.pdf))
+
+The point for BetSizer is not "spreadsheets are bad." It's that a case where the logic is hidden in cells is hard for anyone but the author to check, so reviewers end up trusting or rejecting the final number instead of the reasoning.
+
+## 4. The gap BetSizer targets
+
+| Need | Spreadsheets | Enterprise planning tools | BetSizer |
+|---|---|---|---|
+| Free, ready in minutes | ✅ | ❌ | ✅ |
+| Built for one new-market decision | ⚠️ (template-dependent) | ❌ (built for recurring planning) | ✅ |
+| Every assumption visible with source and confidence | ❌ | ⚠️ | ✅ |
+| Shows which assumptions matter most | ❌ (manual) | ⚠️ | ✅ |
+| Readable by a leader in 5 minutes | ❌ | ⚠️ | ✅ |
+| Deep integrations, multi-team planning | ❌ | ✅ | ❌ (out of scope) |
+
+**Positioning:** BetSizer competes on *clarity*, not *power*. It doesn't replace Anaplan or a finance team's model. It's the tool a PM uses to make the first case readable and challengeable before anyone builds the big model.
+
+## 5. Limits of this research
+
+- Review summaries are partly generated by the review sites and skew toward finance users, not PMs.
+- Complaints are about these tools in general, not specifically about new-market cases. The gap above is my interpretation.
+- This complements, and doesn't replace, my own experience building an investment case ([my-experience.md](my-experience.md)).
