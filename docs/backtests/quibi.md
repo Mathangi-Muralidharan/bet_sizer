@@ -31,6 +31,28 @@ A mobile-first streaming service of short, premium "quick bite" episodes, backed
 - **What you'd have to believe:** the subscriber count needed to cover year-1 content spend at $4.99–$7.99/month.
 - **Kill criterion:** a trial-to-paid conversion threshold at day 90 that would trigger a pivot.
 
+## Inputs I added to complete the model
+
+The reported figures don't cover everything a model needs, so I added these myself. They're labeled "my assumption" in the app:
+
+- Addressable market: 100M US and Canada adult smartphone viewers (range 80–120M)
+- Gross margin before content: 85% at launch, 90% at scale
+- Content spend continues at the reported year-1 level of $1.1B a year (range $0.7–1.4B)
+- $300M upfront for technology and launch marketing (range $200–400M)
+- 12% discount rate, 5-year horizon
+- Low end of the subscriber range: 2% of the market (2M subscribers)
+
+Load the case from the app's case picker to see or change any of them.
+
 ## Result
 
-To be filled in after running the case in BetSizer.
+| BetSizer view | What it showed | Would it have helped before launch? |
+|---|---|---|
+| **Validate first** | Peak market share ranked #1: the biggest NPV swing, with low confidence | **Yes.** Subscriber demand is what failed. Note that I rated it low confidence myself, because the only source was the company's own target with no outside comparison. |
+| **What you'd have to believe** | Even at the reported targets (7.4M subscribers in year 1, 16M by year 3), the reconstructed case loses money: about **−$991M NPV**. Breaking even needs a peak share of about **21% (21M subscribers)**, above the optimistic end of the range, or content spend at or below about **$825M a year**, or a price of about **$94 a year** instead of $72. | **Yes, with a caveat.** It turns "will we hit 7.4M?" into "even 16M isn't enough unless content costs fall." That depends on my assumption that content spend continued at year-1 levels. |
+| **Stage gate** | On the break-even path, year 1 would need about **9.5M subscribers** (21% peak × 1 ÷ 2.2-year ramp). A day-90 gate tied to trial-to-paid conversion would have shown the gap early: Sensor Tower estimated 72,000 paying subscribers from the first 910,000 downloads. | **Yes.** A gate would have limited how much was spent before the demand evidence came in. |
+| **Top-down vs. bottom-up** | Year-1 top-down revenue of $524M vs. a bottom-up $144M (2M subscribers × $72): a 3.6× gap, flagged | **Not a fair pre-launch test.** The 2M figure is a mid-2020, post-launch estimate. It shows how the check works, not that it would have caught the problem in advance. |
+
+**At the subscriber count Quibi actually reached** (about 450,000, or 0.45% share), the reconstructed NPV is about −$4.2B.
+
+**Honest summary:** BetSizer would have pointed at the right assumption and turned it into a concrete gate. It would not have *proven* the plan wrong before launch, because demand was the unknown. That's the job of the gate, not the model.

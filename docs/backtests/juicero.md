@@ -30,6 +30,14 @@ Juicero's packs did sell. The failure was a **value assumption** ("you need the 
 - **Assumption register:** does the tool let you record non-numeric "must be true" assumptions, and flag ones with low confidence and no evidence?
 - **Kill criterion:** "If customers can get most of the value without our hardware, stop."
 
-## Expected result
+## Result
 
-BetSizer's numbers alone would likely **not** have flagged this. If so, that's a finding to report honestly, and a reason to add a "riskiest assumption" field.
+**Not run as a financial case**, because the public record has no market-size or volume forecast to reconstruct.
+
+What the test showed about BetSizer:
+
+- **The numbers alone would not have flagged it.** A model with a reasonable press price, pack volume and margins can look healthy while the business rests on an untested belief.
+- **The must-be-true register is the part that applies.** Recorded honestly, the belief "customers need the press to get the value" would sit at low confidence with an obvious test: compare juice from the press with juice squeezed by hand. That's essentially the test Bloomberg ran.
+- **This is why the must-be-true beliefs appear in the memo** under "What must be true," next to the numeric break-even conditions, instead of being hidden in a notes field.
+
+**Limitation I'm keeping visible:** BetSizer can only surface beliefs that someone writes down. It can't find a blind spot for you.

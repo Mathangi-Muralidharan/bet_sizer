@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BetSizer · What needs to be true for this bet to pay off?</title>
+  <meta name="description" content="Build a new-market investment case where every assumption shows its evidence, and see what needs to be true for it to succeed.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2b4f'/%3E%3Cpath d='M8 22h4v-6H8zM14 22h4V10h-4zM20 22h4v-9h-4z' fill='%23f0b44c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M8 22h4v-6H8zM14 22h4V10h-4zM20 22h4v-9h-4z"/></svg>
+      <div>
+        <h1>BetSizer</h1>
+        <p class="tagline">Not "is this NPV right?" but "what needs to be true?"</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <label class="case-picker">
+        <span class="sr-only">Case</span>
+        <select id="casePicker" aria-label="Choose a case"></select>
+      </label>
+      <button class="btn" id="exportBtn" title="Download this case as a file">Export</button>
+      <label class="btn" for="importInput" title="Open a case file">Import</label>
+      <input type="file" id="importInput" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <main>
+    <section class="case-head no-print">
+      <span class="pill" id="caseTag"></span>
+      <input id="caseName" class="case-name" aria-label="Case name" maxlength="120">
+      <textarea id="caseSummary" class="case-summary" rows="2" aria-label="Case summary"></textarea>
+    </section>
+
+    <section class="kpis no-print" id="kpis" aria-label="Headline results"></section>
+
+    <nav class="tabs no-print" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="assumptions" aria-selected="true">1 · Assumptions</button>
+      <button role="tab" data-tab="believe">2 · What must be true</button>
+      <button role="tab" data-tab="sensitivity">3 · What matters most</button>
+      <button role="tab" data-tab="results">4 · Scenarios</button>
+      <button role="tab" data-tab="gates">5 · Stage gates</button>
+      <button role="tab" data-tab="memo">6 · Memo</button>
+    </nav>
+
+    <!-- 1. Assumptions -->
+    <section class="panel tabpanel" data-panel="assumptions">
+      <div class="panel-head">
+        <div>
+          <h2>Assumption register</h2>
+          <p class="hint">Give every input a range, say where it came from, and how sure you are. Low and high are your honest bounds, not best and worst imaginable.</p>
+        </div>
+        <div class="settings">
+          <label>Years modeled <input id="horizon" type="number" min="1" max="20" step="1"></label>
+          <label>Discount rate <input id="discount" type="number" min="0" max="50" step="0.5"> %</label>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="register" id="register">
+          <thead><tr>
+            <th>Assumption</th><th class="num">Low</th><th class="num">Base</th><th class="num">High</th>
+            <th>Evidence</th><th>Confidence</th><th>Source / reasoning</th>
+          </tr></thead>
+          <tbody id="registerBody"></tbody>
+        </table>
+      </div>
+
+      <div class="subhead">
+        <div>
+          <h3>Must-be-true beliefs</h3>
+          <p class="hint">Things that aren't numbers but can still sink the case. Juicero's packs sold; the belief that customers needed the $400 press did not hold.</p>
+        </div>
+        <button class="btn" id="addBelief">+ Add belief</button>
+      </div>
+      <div id="beliefs" class="beliefs"></div>
+    </section>
+
+    <!-- 2. What must be true -->
+    <section class="panel tabpanel" data-panel="believe" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>What you'd have to believe</h2>
+          <p class="hint">For each input, the value where the case exactly breaks even (NPV = 0) with everything else at base. Compare it with your range.</p>
+        </div>
+      </div>
+      <div id="believeHeadline" class="callout"></div>
+      <div id="believeList" class="believe-list"></div>
+
+      <div class="subhead">
+        <div>
+          <h3>Sanity check: top-down vs. bottom-up</h3>
+          <p class="hint">Market × share should roughly match what your sales team can win, customer by customer. A gap over 2× means one of them is wrong.</p>
+        </div>
+      </div>
+      <div class="bu-grid">
+        <label class="field"><span>In year</span><input id="buYear" type="number" min="1" max="20" step="1"></label>
+        <label class="field"><span>Customers you can win</span><input id="buCustomers" type="number" min="0" step="1"></label>
+        <label class="field"><span>Revenue per customer per year ($)</span><input id="buSpend" type="number" min="0" step="1"></label>
+        <label class="field wide"><span>Basis</span><input id="buNote" maxlength="200" placeholder="Where does this estimate come from?"></label>
+      </div>
+      <div id="buResult" class="bu-result"></div>
+    </section>
+
+    <!-- 3. Sensitivity -->
+    <section class="panel tabpanel" data-panel="sensitivity" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>Which assumptions decide the outcome?</h2>
+          <p class="hint">Each bar shows how far NPV moves when one input goes from its low to its high, with everything else at base.</p>
+        </div>
+      </div>
+      <div id="tornado" class="chart"></div>
+      <div class="subhead"><div>
+        <h3>Validate these first</h3>
+        <p class="hint">High impact and low confidence. These are the assumptions to test before asking for the full investment.</p>
+      </div></div>
+      <ol id="validateList" class="validate-list"></ol>
+    </section>
+
+    <!-- 4. Scenarios -->
+    <section class="panel tabpanel" data-panel="results" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>Scenarios</h2>
+          <p class="hint"><strong>Cautious</strong> puts every input at its worse end at once, <strong>optimistic</strong> at its better end. They're stress tests, not forecasts.</p>
+        </div>
+      </div>
+      <div id="scenarioTable"></div>
+      <div id="cashChart" class="chart"></div>
+      <details class="years">
+        <summary>Year-by-year, base case</summary>
+        <div id="yearTable" class="table-wrap"></div>
+      </details>
+    </section>
+
+    <!-- 5. Gates -->
+    <section class="panel tabpanel" data-panel="gates" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>Stage gates and kill criteria</h2>
+          <p class="hint">Release money in phases. Each gate names the evidence needed to keep going; missing it is the signal to stop or rethink.</p>
+        </div>
+        <div class="panel-actions">
+          <button class="btn" id="suggestGate">Suggest a gate from break-even</button>
+          <button class="btn" id="addGate">+ Add gate</button>
+        </div>
+      </div>
+      <div id="gateSummary" class="callout"></div>
+      <div class="table-wrap">
+        <table class="gates">
+          <thead><tr><th>When</th><th>Evidence needed to continue</th><th class="num">Funding released ($M)</th><th></th></tr></thead>
+          <tbody id="gateBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Memo -->
+    <section class="panel tabpanel memo-panel" data-panel="memo" hidden>
+      <div class="panel-head no-print">
+        <div>
+          <h2>One-page memo</h2>
+          <p class="hint">Opens with what must be true, then the numbers. Print it or save as PDF.</p>
+        </div>
+        <button class="btn primary" id="printBtn">Print / save PDF</button>
+      </div>
+      <article id="memo" class="memo"></article>
+    </section>
+
+    <section class="panel data-panel no-print">
+      <p class="hint">Saved in this browser only. Use Export to keep a copy or share a case.</p>
+      <div class="panel-actions">
+        <button class="btn ghost" id="newCase">+ New blank case</button>
+        <button class="btn ghost" id="resetCase">Reset this case</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot no-print">
+    Built by Mathangi Muralidharan as a product management portfolio project ·
+    <a href="https://github.com/Mathangi-Muralidharan/bet_sizer">Case study &amp; source on GitHub</a> ·
+    Sample company is fictional; back-tests are reconstructed from public reporting.
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="model.js"></script>
+  <script src="cases.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

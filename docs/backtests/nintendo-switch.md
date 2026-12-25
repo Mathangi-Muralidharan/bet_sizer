@@ -32,4 +32,15 @@ Most business-case advice is about avoiding over-optimism. Switch shows the oppo
 
 ## Result
 
-To be filled in after running the case in BetSizer.
+**Not run in the app.** Nintendo's public forecasts cover units, not price, cost or investment, so a full financial case would rest mostly on my own guesses. Instead I tested the part of BetSizer that applies: ranges.
+
+| | Units | Source |
+|---|---|---|
+| Reference class, weak end: Wii U, whole life | 13.6M | IBTimes / WSJ |
+| Reference class, strong end: Wii, first year | ~20M | IBTimes / WSJ |
+| Nintendo's forecast for its first full fiscal year (announced after launch) | 10M | Game Informer |
+| Actual sales by end of March 2018 | 17.8M | Statista |
+
+The 10M forecast sat at the **cautious end** of its own reference class, and the actual result landed near the strong end. A single base case anchored on the Wii U hid that spread. Entered as a range (low near the Wii U pace, high near the Wii), the actual outcome falls **inside the range**, and the tornado chart would have made demand the top question.
+
+**Takeaway for the product:** BetSizer's cautious and optimistic scenarios aren't only for spotting downside. Planning capacity for the optimistic end is part of the decision too. That's now a roadmap item: show the capacity needed at the optimistic end, next to the cash at risk at the cautious end.
